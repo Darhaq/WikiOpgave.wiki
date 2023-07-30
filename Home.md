@@ -16,3 +16,11 @@ Welcome to the WikiOpgave wiki!
 # Databaseprogrammering
 
 * Målpinde
+
+# Objektorienteret programmering
+
+# Computerteknologi
+
+# Clientsideprogrammering
+
+# Netværksprogrammering
