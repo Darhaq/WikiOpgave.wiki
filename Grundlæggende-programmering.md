@@ -110,9 +110,18 @@ matrix = [
 # Accessing elements by row and column indices
 print(matrix[1][2])  # Output: 6 (second row, third column)
 ```
+- enkelt dimensional array indeholder elementer i en lineær sekvens. Tilgås ved hjælp af et enkelt indeks
+- Indeholder elementer i en gitterlignende struktur med flere dimensioner. Tilgængelig ved hjælp af flere indekser (en for hver dimension).
 ## 4. Eleven kan erklære og anvende simple metoder.
-
+```csharp
+static int AddNumbers(int a, int b)
+{
+    int result = a + b;
+    return result;  // Denne værdi returneres
+}
+```
 ## 5. Eleven kan diagrammere sit arbejde.
+![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/db5a2cdc-dc5b-4a85-b93f-9b19c310faff)
 
 ## 6. Eleven kan benytte forskellige kontrolstrukturer.
 
