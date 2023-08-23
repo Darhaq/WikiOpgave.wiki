@@ -258,12 +258,56 @@ namespace SWITCHCASE
 ```
 
 ## 7. Eleven kan erklære og bruge variable samt konstanter.
+```csharp
+using System;
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        // Deklarer variabler for længde og bredde
+        double længde, bredde;
+        
+        // Tildel værdier til variablerne
+        længde = 5.0;
+        bredde = 3.0;
+
+        // Beregn arealet af rektanglet
+        double areal = længde * bredde;
+
+        // Vis resultatet
+        Console.WriteLine("Rectangle Areal: " + areal);
+
+        // Angiv en konstant for konvertering
+        const double KonverteringRate = 0.621371;
+
+        // Konverter kilometer til miles
+        double kilometer = 10.0;
+        double miles = kilometer * KonverteringRate;
+
+        // Vis den konverterede afstand
+        Console.WriteLine("Distance i Miles: " + miles);
+```
 
 ## 8. Eleven kan redegøre for brugen af kodekommentar.
+- 1-linjes kodekommentar
+- multi-linjers kodekommentar
+```csharp
+int alder = 25;  // Gemmer brugerens alder
+
+/*
+Denne kodeblok beregner den
+nedsatte pris for et produkt.
+Den tager højde for den oprindelige
+pris og den gældende rabat.
+*/
+```
 
 ## 9. Eleven kan versionsstyre sit arbejde.
+- viser jeg selv fysisk
 
 ## 10. Eleven kan benytte et debugging-værktøj.
+
 
 ## 11. Eleven kan vælge hensigtsmæssige datatyper til variable og metoder.
 
