@@ -1,6 +1,6 @@
 # **Målpinde**
 
-1. Eleven kan anvende et programmeringssprog til at udarbejde mindre konsolprogrammer, herunder fejlfinde og teste dem. (overordnet mål som punkt 1-12 dækker.)
+## 1. Eleven kan anvende et programmeringssprog til at udarbejde mindre konsolprogrammer, herunder fejlfinde og teste dem. (overordnet mål som punkt 1-12 dækker.)
   
 2. Eleven kan vælge en hensigtsmæssig datatype til en opgave.
 ```csharp
