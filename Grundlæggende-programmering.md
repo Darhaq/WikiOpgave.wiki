@@ -125,6 +125,138 @@ static int AddNumbers(int a, int b)
 
 ## 6. Eleven kan benytte forskellige kontrolstrukturer.
 
+If/Else statement
+```csharp
+using System;
+
+namespace Ifelsestatements
+{
+    class MainClass
+    {
+        public static void Main(string[] args)
+        {
+            int dice = 6;
+            // 3+ for at ramme
+            if (dice >= 3) {
+                if (dice == 6)
+                    Console.WriteLine("CRITICAL HIT!");
+                else
+                    Console.WriteLine("Hit!");
+
+                Console.WriteLine("Monster takes damage");
+            }
+            else
+                Console.WriteLine("Miss!");
+        }
+    }
+}
+
+//Udføre ikke else miss! eller noget andet statement siden if statement er true: 5 >= 3
+//Hvis dice er mindre end 3 så går den ned til else miss! statement fordi if statement er false: 2 >= 3
+//else if (dice == 6)
+//Console.WriteLine("CRITICAL HIT! MONSTER LOST ITS HEAD!");
+//Else if, når man gerne vil adde en anden if statement
+```
+### For og while loops
+```csharp
+using System;
+
+namespace Loops
+{
+    class MainClass
+    {
+        public static void Main(string[] args)
+        {
+            //while loop:
+
+            int i = 0;
+            while (i <= 10) 
+            Console.WriteLine(i);
+            i++;
+            //Kan skrives i en sætning hvis du ligger i++ i writeline parenteserne
+            //post inscrement^^ Den tæller op til 10 fra 0
+            //hvis du skriver det ++i så tæller den faktisk en mere op, så fra 0 til 11
+
+            //do-while loop
+
+            int i = 0;
+            do {
+            Console.WriteLine(i++);
+            } while (i <= 10);
+
+
+            //både while og for loop
+            int k = 0; //initialiseringen er her
+            while (k <= 10) { //boolske udtryk er her
+                Console.WriteLine(k); 
+                k++; //ændringen er her
+
+            }
+
+            for (int i = 10; i >= 0; i--)
+                Console.WriteLine(i);
+
+            //resultatet er at den tæller fra 0-10 2 gange. En gang for while loop, den anden for for loop
+                
+
+        }
+    }
+}
+```
+### Switch statements/cases
+```csharp
+using System;
+
+namespace SWITCHCASE
+{
+    class MainClass
+    {
+        public static void Main(string[] args)
+        {
+            string tast;
+
+
+            Console.WriteLine("Vælg drink ");
+
+            tast = Console.ReadLine(); 
+
+            switch (tast)
+
+            {
+
+                case "1":
+
+                    Console.WriteLine("sex on the beach - 150$ ");
+
+                    break;
+
+                case "2":
+
+                    Console.WriteLine("bloody mary - 300$ ");
+
+                    break;
+
+                case "3":
+
+                    Console.WriteLine("vodka soda - 20$ ");
+
+                    break;
+
+
+                default:
+
+                    Console.WriteLine("Du har ikke tastet 1,2 eller 3 tast return");
+
+                    break;
+
+            }
+
+            Console.ReadKey();
+        }
+    }
+}
+```
+
 ## 7. Eleven kan erklære og bruge variable samt konstanter.
 
 ## 8. Eleven kan redegøre for brugen af kodekommentar.
