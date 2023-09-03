@@ -111,10 +111,58 @@ class Program
 }
 ```
 5. Eleven kan redegøre for typer af collections og kan udpege hensigtmæssigt i forhold til et behov.
- 
+### Array
+- Brug arrays, når du kender antallet af elementer på forhånd og ikke har brug for at ændre størrelsen.
+```csharp
+int[] numbers = { 1, 2, 3, 4, 5 };
+```
+### Lists
+- Brug lister, når du skal arbejde med et variabelt antal elementer.
+```csharp
+List<string> names = new List<string>();
+names.Add("Alice");
+names.Add("Bob");
+```
+- Der er også dictionary, sets og queues men de ikke så relevante atm.
 
 6. Eleven kan anvende en given kodestandard for det pågældende sprog.
+- Brug meningsfulde og beskrivende navne til variabler, metoder og klasser.
+```csharp
+// Good examples:
+public class CustomerService { }
+public int CalculateTotalPrice() { }
+private string firstName;
 
+// Avoid:
+public class cs { }
+public int calcTotPrice() { }
+private string fn;
+```
+- Brug konsekvent indrykning (f.eks. fire mellemrum eller en tabulator) for at forbedre kodens læsbarhed.
+- Brug brackets til kodeblokke, selv til enkelte udsagn inden for kontrolstrukturer (if, for, while).
+```csharp
+// Good example:
+if (condition)
+{
+    Console.WriteLine("True branch");
+}
+
+// Avoid:
+if (condition)
+    Console.WriteLine("True branch");
+```
+- Brug kommentarer til at forklare kompleks eller ikke-indlysende kode.
+- Dokumenter offentlige metoder og klasser ved hjælp af XML-kommentarer til at generere dokumentation.
+```csharp
+/// <summary>
+/// This method calculates the total price.
+/// </summary>
+/// <returns>The total price.</returns>
+public decimal CalculateTotalPrice()
+{
+    // Code explanation here
+}
+```
 7. Eleven kan håndtere "exception handling".
 
 8. Eleven kan redegøre for OOP konceptet såsom indkapsling, polymorfi og arv.
