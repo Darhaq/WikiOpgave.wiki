@@ -35,19 +35,22 @@ using System;
 
 class Person
 {
+     //Fields
+     public int age; //Access modifier datatype Name;
+
     // Properties
-    public string Name { get; set; }
+    public string Name { get; set; } //Access modifier Datatype Name { get; set; } 
     public int Age { get; set; }
 
     // Constructor
-    public Person(string name, int age)
+    public Person(string name, int age) //Access modifier Name(input parameter)
     {
         Name = name;
         Age = age;
     }
 
     // Method to introduce the person
-    public void Introduce()
+    public void Introduce() //Access modifier Return Type Method Name()
     {
         Console.WriteLine($"Hello, I am {Name}, and I am {Age} years old.");
     }
