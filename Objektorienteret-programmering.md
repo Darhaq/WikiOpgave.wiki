@@ -167,8 +167,58 @@ public decimal CalculateTotalPrice()
 }
 ```
 7. Eleven kan håndtere "exception handling".
+A 'try' block is used by C# programmers to partition code that might be affected by an exception. Associated 'catch' blocks are used to handle any resulting exceptions. A 'finally' block contains code that is run whether or not an exception is thrown in the try block, such as releasing resources that are allocated in the try block. A try block requires one or more associated catch blocks, or a finally block, or both.
+
+The following examples show a try-catch statement, a try-finally statement, and a try-catch-finally statement.
+```csharp
+try
+{
+    // Code to try goes here.
+}
+catch (SomeSpecificException ex)
+{
+    // Code to handle the exception goes here.
+    // Only catch exceptions that you know how to handle.
+    // Never catch base class System.Exception without
+    // rethrowing it at the end of the catch block.
+}
+```
+```csharp
+try
+{
+    // Code to try goes here.
+}
+finally
+{
+    // Code to execute after the try block goes here.
+}
+```
+```csharp
+try
+{
+    // Code to try goes here.
+}
+catch (SomeSpecificException ex)
+{
+    // Code to handle the exception goes here.
+}
+finally
+{
+    // Code to execute after the try (and possibly catch) blocks
+    // goes here.
+}
+```
+A try block without a catch or finally block causes a compiler error.
 
 8. Eleven kan redegøre for OOP konceptet såsom indkapsling, polymorfi og arv.
+
+Indkapsling/Encapsulation:
+
+Indkapsling bliver brugt gennem acces modifiers såsom "private", "protected" og "internal".
+
+"private" - members af en klasse kan kun tilgås inden for selve klassen
+
+"protected" - 
 
 9. Eleven kan udarbejde en applikation som gør brug af OOP konceptet.
 
