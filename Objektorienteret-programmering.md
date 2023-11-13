@@ -216,7 +216,13 @@ Indkapsling/Encapsulation:
 
 Indkapsling bliver brugt gennem acces modifiers såsom "private", "protected" og "internal".
 
-"private" - members af en klasse kan kun tilgås inden for selve klassen
+"private" - members af en klasse kan kun tilgås og kaldes inden for selve klassen
+
+Eksempel:
+
+Jeg har en fil kaldet Computer.cs og i den laver jeg en private access modifier
+```csharp
+
 
 "protected" - 
 
