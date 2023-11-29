@@ -15,5 +15,10 @@
 13. Eleven kan konfigurere og anvende standard Access-lister (ACL) i forbindelse med Network Address Translation (NAT) og simpel IP trafikregulering.
 14. Eleven kan implementere NAT på en router.
 
-### Diverse info om netværk:
+## Diverse info om netværk:
+### Switch LED (Light-emitting diode) Indicators
+![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/7a63b18e-7efd-4443-a3cd-ac2f6bb47cb4)
+
+Mode-knappen (7 i figuren) bruges til at skifte mellem portstatus, portduplex, porthastighed og, hvis understøttet, Power over Ethernet (PoE)-status for port-LED'erne (8 i figuren).
+
 
