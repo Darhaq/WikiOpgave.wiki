@@ -26,4 +26,17 @@ Mode-knappen (7 i figuren) bruges til at skifte mellem portstatus, portduplex, p
 1. SYST - System LED
 - Viser, om systemet modtager strøm og fungerer korrekt. Hvis LED'en er slukket, betyder det, at systemet ikke er tændt. Hvis LED'en er grøn, fungerer systemet normalt. Hvis LED'en er gul, modtager systemet strøm, men fungerer ikke korrekt.
 
-2. 
+2. RPS - Redundant Power System (RPS) LED
+- Viser RPS-status. Hvis LED'en er slukket, er RPS'en slukket, eller den er ikke korrekt tilsluttet. Hvis LED'en er grøn, er RPS'en tilsluttet og klar til at levere backup-strøm. Hvis LED'en blinker grønt, er RPS'en tilsluttet, men ikke tilgængelig, fordi den leverer strøm til en anden enhed. Hvis LED'en lyser gult, er RPS'en i standby mode eller i en fejltilstand. Hvis LED'en blinker gult, er den interne strømforsyning i switchen gået ned, og RPS'en leverer strøm.
+
+3. STAT - Port Status LED
+- Angiver, at port status mode er valgt, når LED'en er grøn. Dette er standardtilstanden (default mode). Når den er valgt, vil port-LED'erne vise farver med forskellige betydninger. Hvis LED'en er slukket, er der ikke noget link, eller porten er blevet lukket administrativt ned. Hvis LED'en er grøn, er der et link. Hvis LED'en blinker grønt, er der aktivitet, og porten sender eller modtager data. Hvis LED'en skiftevis lyser grønt og gult, er der en linkfejl. Hvis LED'en lyser gult, er porten blokeret for at sikre, at der ikke findes et loop i forwarding-domænet, og den sender ikke data videre (typisk forbliver porte i denne tilstand i de første 30 sekunder efter aktivering). Hvis LED'en blinker gult, er porten blokeret for at forhindre et muligt loop i forwarding-domænet.
+
+4. DUPLX - Port Duplex LED
+- Indikerer, at portens duplextilstand er valgt, når LED'en er grøn. Når det er valgt, er port-LED'er, der er slukkede, i halv-duplex-tilstand. Hvis port-LED'en er grøn, er porten i fuld-duplex-tilstand.
+
+5. SPEED - Port Speed LED
+- Angiver, at porthastighedstilstanden er valgt. Når den er valgt, vil port-LED'erne vise farver med forskellige betydninger. Hvis LED'en er slukket, fungerer porten ved 10 Mbps. Hvis LED'en er grøn, arbejder porten ved 100 Mbps. Hvis LED'en blinker grønt, kører porten med 1000 Mbps.
+
+6. PoE - Power over Ethernet (PoE) Mode LED
+- Hvis PoE understøttes, vil der være en LED for PoE-tilstand. Hvis LED'en er slukket, betyder det, at PoE-tilstanden ikke er valgt, og at ingen af portene er blevet nægtet strøm eller er i en fejltilstand. Hvis LED'en blinker gult, er PoE-tilstanden ikke valgt, men mindst én af portene er blevet nægtet strøm eller har en PoE-fejl. Hvis LED'en er grøn, betyder det, at PoE-tilstanden er valgt, og port-LED'erne vil vise farver med forskellige betydninger. Hvis port-LED'en er slukket, er PoE slået fra. Hvis port-LED'en er grøn, er PoE tændt. Hvis port-LED'en skiftevis lyser grønt og gult, er PoE afvist, fordi strømforsyningen til den strømforsynede enhed vil overskride switchens strømkapacitet. Hvis LED'en blinker gult, er PoE slået fra på grund af en fejl. Hvis LED'en lyser gult, er PoE for porten blevet deaktiveret.
