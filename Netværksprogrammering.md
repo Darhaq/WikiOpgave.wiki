@@ -17,8 +17,13 @@
 
 ## Diverse info om netværk:
 ### Switch LED (Light-emitting diode) Indicators
+Cisco Catalyst 2960 switch:
+
 ![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/7a63b18e-7efd-4443-a3cd-ac2f6bb47cb4)
 
 Mode-knappen (7 i figuren) bruges til at skifte mellem portstatus, portduplex, porthastighed og, hvis understøttet, Power over Ethernet (PoE)-status for port-LED'erne (8 i figuren).
 
+1. SYST - System LED
+- Viser, om systemet modtager strøm og fungerer korrekt. Hvis LED'en er slukket, betyder det, at systemet ikke er tændt. Hvis LED'en er grøn, fungerer systemet normalt. Hvis LED'en er gul, modtager systemet strøm, men fungerer ikke korrekt.
 
+2. 
