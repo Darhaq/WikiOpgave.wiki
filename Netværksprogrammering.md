@@ -40,3 +40,12 @@ Mode-knappen (7 i figuren) bruges til at skifte mellem portstatus, portduplex, p
 
 6. PoE - Power over Ethernet (PoE) Mode LED
 - Hvis PoE understøttes, vil der være en LED for PoE-tilstand. Hvis LED'en er slukket, betyder det, at PoE-tilstanden ikke er valgt, og at ingen af portene er blevet nægtet strøm eller er i en fejltilstand. Hvis LED'en blinker gult, er PoE-tilstanden ikke valgt, men mindst én af portene er blevet nægtet strøm eller har en PoE-fejl. Hvis LED'en er grøn, betyder det, at PoE-tilstanden er valgt, og port-LED'erne vil vise farver med forskellige betydninger. Hvis port-LED'en er slukket, er PoE slået fra. Hvis port-LED'en er grøn, er PoE tændt. Hvis port-LED'en skiftevis lyser grønt og gult, er PoE afvist, fordi strømforsyningen til den strømforsynede enhed vil overskride switchens strømkapacitet. Hvis LED'en blinker gult, er PoE slået fra på grund af en fejl. Hvis LED'en lyser gult, er PoE for porten blevet deaktiveret.
+
+### Switch Management Access
+For at forberede en switch til fjernadministrationsadgang, skal switchen have et virtuelt interface (SVI) konfigureret med en IPv4-adresse og subnetmaske eller en IPv6-adresse og en præfikslængde for IPv6. SVI er en virtuel grænseflade, ikke en fysisk port på switchen. Husk, at for at administrere switchen fra et fjernnetværk (remote network) skal switchen konfigureres med en default gateway. Dette svarer meget til at konfigurere IP-adresseoplysningerne på værtsenheder.
+
+![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/dd4e5f31-0984-4303-b3be-6ea0925bda68)
+
+### Switch SVI Configuration Example
+Som standard er switchen konfigureret til at have sin management kontrolleret gennem VLAN 1. Alle porte er som standard tildelt VLAN 1. Af sikkerhedshensyn anses det for at være bedste praksis at bruge et andet VLAN end VLAN 1 til management-VLAN, f.eks. VLAN 99 i eksemplet.
+
