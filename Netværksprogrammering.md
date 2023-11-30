@@ -49,3 +49,63 @@ For at forberede en switch til fjernadministrationsadgang, skal switchen have et
 ### Switch SVI Configuration Example
 Som standard er switchen konfigureret til at have sin management kontrolleret gennem VLAN 1. Alle porte er som standard tildelt VLAN 1. Af sikkerhedshensyn anses det for at være bedste praksis at bruge et andet VLAN end VLAN 1 til management-VLAN, f.eks. VLAN 99 i eksemplet.
 
+Trin 1
+
+Konfigurer administrationsgrænsefladen (Management Interface):
+
+Fra VLAN-grænsefladekonfigurationstilstand anvendes en IPv4-adresse og subnetmaske på switchens management SVI. Specifikt vil SVI VLAN 99 blive tildelt IPv4-adressen 172.17.99.11/24 og IPv6-adressen 2001:db8:acad:99::1/64 som vist.
+
+Bemærk: SVI'en for VLAN 99 vises ikke som "up/up", før VLAN 99 er oprettet, og der er en enhed forbundet til en switchport, der er forbundet med VLAN 99.
+
+Bemærk: Det kan være nødvendigt at konfigurere switchen til IPv6. Før du f.eks. kan konfigurere IPv6-adressering på en Cisco Catalyst 2960, der kører IOS version 15.0, skal du indtaste den globale konfigurationskommando sdm prefer dual-ipv4-and-ipv6 default og derefter genindlæse switchen.
+
+<html>
+<body>
+
+<!--StartFragment-->
+Task | IOS Commands
+-- | --
+Enter global configuration mode. | S1# configure terminal
+Enter interface configuration mode for the SVI. | S1(config)# interface vlan 99
+Configure the management interface IPv4 address. | S1(config-if)# ip address 172.17.99.11 255.255.255.0
+Configure the management interface IPv6 address | S1(config-if)# ipv6 address 2001:db8:acad:99::11/64
+Enable the management interface. | S1(config-if)# no shutdown
+Return to the privileged EXEC mode. | S1(config-if)# end
+Save the running config to the startup config. | S1# copy running-config startup-config
+
+<!--EndFragment-->
+</body>
+</html>
+
+Trin 2
+
+Konfigurer default gatewayen
+
+Switchen skal konfigureres med en default gateway, hvis den skal fjernadministreres fra netværk, der ikke er direkte forbundet.
+
+Bemærk: Da den modtager oplysninger om sin default gateway fra en RA-meddelelse (router advertisement), behøver switchen ikke en IPv6-default gateway.
+
+<html>
+<body>
+
+<!--StartFragment-->
+Task | IOS Commands
+-- | --
+Enter global configuration mode. | S1# configure terminal
+Configure the default gateway for the switch. | S1(config)# ip default-gateway 172.17.99.1
+Return to the privileged EXEC mode. | S1(config)# end
+Save the running config to the startup config. | S1# copy running-config startup-config
+
+<!--EndFragment-->
+</body>
+</html>
+
+Trin 3:
+
+Bekræft (verify) konfiguration
+
+Kommandoerne show ip interface brief og show ipv6 interface brief er nyttige til at bestemme status for både fysiske og virtuelle interfaces. Det viste output bekræfter, at interface VLAN 99 er blevet konfigureret med en IPv4- og IPv6-adresse.
+
+Bemærk: En IP-adresse, der anvendes til SVI, er kun til fjernadministrationsadgang til switchen; dette tillader ikke switchen at route Layer 3-pakker.
+
+![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/c4e06275-c782-46e0-b95f-5621f7c88709)
