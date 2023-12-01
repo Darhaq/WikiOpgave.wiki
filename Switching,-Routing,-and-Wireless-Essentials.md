@@ -122,3 +122,25 @@ Ved fejlfinding af problemer med switchporte er det vigtigt at kontrollere indst
 Bemærk: Uoverensstemmende indstillinger for switchportenes duplex mode og hastighed kan forårsage forbindelsesproblemer. Autonegotiation-fejl skaber uoverensstemmende indstillinger.
 
 Alle fiberoptiske porte, såsom 1000BASE-SX-porte, fungerer kun med én forudindstillet hastighed og er altid fuld duplex.
+
+### Switch Verification Commands
+Tabellen opsummerer nogle af de mere nyttige switch-verifikationskommandoer.
+
+<html>
+<body>
+
+<!--StartFragment-->
+Task | IOS Commands
+-- | --
+Display interface status and configuration. | S1# show interfaces [interface-id]
+Display current startup configuration. | S1# show startup-config
+Display current running configuration. | S1# show running-config
+Display information about flash file system. | S1# show flash
+Display system hardware and software status. | S1# show version
+Display history of command entered. | S1# show history
+Display IP information about an interface. | S1# show ip interface [interface-id]ORS1# show ipv6 interface [interface-id]
+Display the MAC address table. | S1# show mac-address-tableORS1# show mac address-table
+
+<!--EndFragment-->
+</body>
+</html>
