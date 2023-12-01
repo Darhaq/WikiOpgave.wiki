@@ -164,3 +164,5 @@ Den første linje i outputtet for kommandoen show interfaces fastEthernet 0/18 v
 ![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/52a16cca-6dd0-4dbe-995e-13f2f3c87886)
 
 ![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/a4eea8c5-146a-4f5f-8344-63e8f8e13b46)
+
+### Configure SSH
