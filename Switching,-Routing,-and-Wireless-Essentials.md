@@ -159,3 +159,8 @@ Show interfaces-kommandoen er en anden ofte brugt kommando, som viser status- og
 Den første linje i outputtet for kommandoen show interfaces fastEthernet 0/18 viser, at FastEthernet 0/18-interfacet er up/up, hvilket betyder, at det er i drift. Længere nede viser outputtet, at duplex er fuld, og hastigheden er 100 Mbps.
 
 ![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/3bbddc40-950e-4dbb-a8e4-abae6cd42efb)
+
+#### Syntax Checker - Configure Switch Ports
+![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/52a16cca-6dd0-4dbe-995e-13f2f3c87886)
+
+![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/a4eea8c5-146a-4f5f-8344-63e8f8e13b46)
