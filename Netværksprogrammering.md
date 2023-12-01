@@ -109,3 +109,33 @@ Kommandoerne show ip interface brief og show ipv6 interface brief er nyttige til
 Bemærk: En IP-adresse, der anvendes til SVI, er kun til fjernadministrationsadgang til switchen; dette tillader ikke switchen at route Layer 3-pakker.
 
 ![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/c4e06275-c782-46e0-b95f-5621f7c88709)
+
+### Configure Switch Ports at the Physical Layer
+Switchporte kan konfigureres manuelt med specifikke duplex- og hastighedsindstillinger. Brug kommandoen duplex interface configuration mode til manuelt at angive duplex mode for en switchport. Brug kommandoen speed interface configuration mode til manuelt at angive hastigheden. For eksempel skal begge switche i topologien altid fungere i fuld duplex ved 100 Mbps.
+
+![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/0ee0e359-e7b6-436c-9925-1ba171511a5d)
+
+Tabellen viser kommandoerne for S1. De samme kommandoer kan anvendes på S2.
+<html>
+<body>
+
+<!--StartFragment-->
+Task | IOS Commands
+-- | --
+Enter global configuration mode. | S1# configure terminal
+Enter interface configuration mode. | S1(config)# interface FastEthernet 0/1
+Configure the interface duplex. | S1(config-if)# duplex full
+Configure the interface speed. | S1(config-if)# speed 100
+Return to the privileged EXEC mode. | S1(config-if)# end
+Save the running config to the startup config. | S1# copy running-config startup-config
+
+<!--EndFragment-->
+</body>
+</html>
+Standardindstillingen for både duplex og hastighed for switchporte på Cisco Catalyst 2960- og 3560-switche er auto. 10/100/1000-portene fungerer i enten halv- eller fuldduplex-mode, når de er indstillet til 10 eller 100 Mbps, og fungerer kun i fuldduplex-mode, når de er indstillet til 1000 Mbps (1 Gbps). Autonegotiation er nyttig, når hastigheds- og duplexindstillingerne for den enhed, der tilsluttes porten, er ukendte eller kan ændre sig. Når du opretter forbindelse til kendte enheder som servere, dedikerede arbejdsstationer eller netværksenheder, er den bedste fremgangsmåde at indstille hastigheds- og duplexindstillingerne manuelt.
+
+Ved fejlfinding af problemer med switchporte er det vigtigt at kontrollere indstillingerne for duplex og hastighed.
+
+Bemærk: Uoverensstemmende indstillinger for switchportenes duplex mode og hastighed kan forårsage forbindelsesproblemer. Autonegotiation-fejl skaber uoverensstemmende indstillinger.
+
+Alle fiberoptiske porte, såsom 1000BASE-SX-porte, fungerer kun med én forudindstillet hastighed og er altid fuld duplex.
