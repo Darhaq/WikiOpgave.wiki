@@ -1,0 +1,124 @@
+## Diverse info om netværk:
+### Switch LED (Light-emitting diode) Indicators
+Cisco Catalyst 2960 switch:
+
+![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/7a63b18e-7efd-4443-a3cd-ac2f6bb47cb4)
+
+Mode-knappen (7 i figuren) bruges til at skifte mellem portstatus, portduplex, porthastighed og, hvis understøttet, Power over Ethernet (PoE)-status for port-LED'erne (8 i figuren).
+
+1. SYST - System LED
+- Viser, om systemet modtager strøm og fungerer korrekt. Hvis LED'en er slukket, betyder det, at systemet ikke er tændt. Hvis LED'en er grøn, fungerer systemet normalt. Hvis LED'en er gul, modtager systemet strøm, men fungerer ikke korrekt.
+
+2. RPS - Redundant Power System (RPS) LED
+- Viser RPS-status. Hvis LED'en er slukket, er RPS'en slukket, eller den er ikke korrekt tilsluttet. Hvis LED'en er grøn, er RPS'en tilsluttet og klar til at levere backup-strøm. Hvis LED'en blinker grønt, er RPS'en tilsluttet, men ikke tilgængelig, fordi den leverer strøm til en anden enhed. Hvis LED'en lyser gult, er RPS'en i standby mode eller i en fejltilstand. Hvis LED'en blinker gult, er den interne strømforsyning i switchen gået ned, og RPS'en leverer strøm.
+
+3. STAT - Port Status LED
+- Angiver, at port status mode er valgt, når LED'en er grøn. Dette er standardtilstanden (default mode). Når den er valgt, vil port-LED'erne vise farver med forskellige betydninger. Hvis LED'en er slukket, er der ikke noget link, eller porten er blevet lukket administrativt ned. Hvis LED'en er grøn, er der et link. Hvis LED'en blinker grønt, er der aktivitet, og porten sender eller modtager data. Hvis LED'en skiftevis lyser grønt og gult, er der en linkfejl. Hvis LED'en lyser gult, er porten blokeret for at sikre, at der ikke findes et loop i forwarding-domænet, og den sender ikke data videre (typisk forbliver porte i denne tilstand i de første 30 sekunder efter aktivering). Hvis LED'en blinker gult, er porten blokeret for at forhindre et muligt loop i forwarding-domænet.
+
+4. DUPLX - Port Duplex LED
+- Indikerer, at portens duplextilstand er valgt, når LED'en er grøn. Når det er valgt, er port-LED'er, der er slukkede, i halv-duplex-tilstand. Hvis port-LED'en er grøn, er porten i fuld-duplex-tilstand.
+
+5. SPEED - Port Speed LED
+- Angiver, at porthastighedstilstanden er valgt. Når den er valgt, vil port-LED'erne vise farver med forskellige betydninger. Hvis LED'en er slukket, fungerer porten ved 10 Mbps. Hvis LED'en er grøn, arbejder porten ved 100 Mbps. Hvis LED'en blinker grønt, kører porten med 1000 Mbps.
+
+6. PoE - Power over Ethernet (PoE) Mode LED
+- Hvis PoE understøttes, vil der være en LED for PoE-tilstand. Hvis LED'en er slukket, betyder det, at PoE-tilstanden ikke er valgt, og at ingen af portene er blevet nægtet strøm eller er i en fejltilstand. Hvis LED'en blinker gult, er PoE-tilstanden ikke valgt, men mindst én af portene er blevet nægtet strøm eller har en PoE-fejl. Hvis LED'en er grøn, betyder det, at PoE-tilstanden er valgt, og port-LED'erne vil vise farver med forskellige betydninger. Hvis port-LED'en er slukket, er PoE slået fra. Hvis port-LED'en er grøn, er PoE tændt. Hvis port-LED'en skiftevis lyser grønt og gult, er PoE afvist, fordi strømforsyningen til den strømforsynede enhed vil overskride switchens strømkapacitet. Hvis LED'en blinker gult, er PoE slået fra på grund af en fejl. Hvis LED'en lyser gult, er PoE for porten blevet deaktiveret.
+
+### Switch Management Access
+For at forberede en switch til fjernadministrationsadgang, skal switchen have et virtuelt interface (SVI) konfigureret med en IPv4-adresse og subnetmaske eller en IPv6-adresse og en præfikslængde for IPv6. SVI er en virtuel grænseflade, ikke en fysisk port på switchen. Husk, at for at administrere switchen fra et fjernnetværk (remote network) skal switchen konfigureres med en default gateway. Dette svarer meget til at konfigurere IP-adresseoplysningerne på værtsenheder.
+
+![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/dd4e5f31-0984-4303-b3be-6ea0925bda68)
+
+### Switch SVI Configuration Example
+Som standard er switchen konfigureret til at have sin management kontrolleret gennem VLAN 1. Alle porte er som standard tildelt VLAN 1. Af sikkerhedshensyn anses det for at være bedste praksis at bruge et andet VLAN end VLAN 1 til management-VLAN, f.eks. VLAN 99 i eksemplet.
+
+Trin 1
+
+Konfigurer administrationsgrænsefladen (Management Interface):
+
+Fra VLAN-grænsefladekonfigurationstilstand anvendes en IPv4-adresse og subnetmaske på switchens management SVI. Specifikt vil SVI VLAN 99 blive tildelt IPv4-adressen 172.17.99.11/24 og IPv6-adressen 2001:db8:acad:99::1/64 som vist.
+
+Bemærk: SVI'en for VLAN 99 vises ikke som "up/up", før VLAN 99 er oprettet, og der er en enhed forbundet til en switchport, der er forbundet med VLAN 99.
+
+Bemærk: Det kan være nødvendigt at konfigurere switchen til IPv6. Før du f.eks. kan konfigurere IPv6-adressering på en Cisco Catalyst 2960, der kører IOS version 15.0, skal du indtaste den globale konfigurationskommando sdm prefer dual-ipv4-and-ipv6 default og derefter genindlæse switchen.
+
+<html>
+<body>
+
+<!--StartFragment-->
+Task | IOS Commands
+-- | --
+Enter global configuration mode. | S1# configure terminal
+Enter interface configuration mode for the SVI. | S1(config)# interface vlan 99
+Configure the management interface IPv4 address. | S1(config-if)# ip address 172.17.99.11 255.255.255.0
+Configure the management interface IPv6 address | S1(config-if)# ipv6 address 2001:db8:acad:99::11/64
+Enable the management interface. | S1(config-if)# no shutdown
+Return to the privileged EXEC mode. | S1(config-if)# end
+Save the running config to the startup config. | S1# copy running-config startup-config
+
+<!--EndFragment-->
+</body>
+</html>
+
+Trin 2
+
+Konfigurer default gatewayen
+
+Switchen skal konfigureres med en default gateway, hvis den skal fjernadministreres fra netværk, der ikke er direkte forbundet.
+
+Bemærk: Da den modtager oplysninger om sin default gateway fra en RA-meddelelse (router advertisement), behøver switchen ikke en IPv6-default gateway.
+
+<html>
+<body>
+
+<!--StartFragment-->
+Task | IOS Commands
+-- | --
+Enter global configuration mode. | S1# configure terminal
+Configure the default gateway for the switch. | S1(config)# ip default-gateway 172.17.99.1
+Return to the privileged EXEC mode. | S1(config)# end
+Save the running config to the startup config. | S1# copy running-config startup-config
+
+<!--EndFragment-->
+</body>
+</html>
+
+Trin 3:
+
+Bekræft (verify) konfiguration
+
+Kommandoerne show ip interface brief og show ipv6 interface brief er nyttige til at bestemme status for både fysiske og virtuelle interfaces. Det viste output bekræfter, at interface VLAN 99 er blevet konfigureret med en IPv4- og IPv6-adresse.
+
+Bemærk: En IP-adresse, der anvendes til SVI, er kun til fjernadministrationsadgang til switchen; dette tillader ikke switchen at route Layer 3-pakker.
+
+![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/c4e06275-c782-46e0-b95f-5621f7c88709)
+
+### Configure Switch Ports at the Physical Layer
+Switchporte kan konfigureres manuelt med specifikke duplex- og hastighedsindstillinger. Brug kommandoen duplex interface configuration mode til manuelt at angive duplex mode for en switchport. Brug kommandoen speed interface configuration mode til manuelt at angive hastigheden. For eksempel skal begge switche i topologien altid fungere i fuld duplex ved 100 Mbps.
+
+![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/0ee0e359-e7b6-436c-9925-1ba171511a5d)
+
+Tabellen viser kommandoerne for S1. De samme kommandoer kan anvendes på S2.
+<html>
+<body>
+
+<!--StartFragment-->
+Task | IOS Commands
+-- | --
+Enter global configuration mode. | S1# configure terminal
+Enter interface configuration mode. | S1(config)# interface FastEthernet 0/1
+Configure the interface duplex. | S1(config-if)# duplex full
+Configure the interface speed. | S1(config-if)# speed 100
+Return to the privileged EXEC mode. | S1(config-if)# end
+Save the running config to the startup config. | S1# copy running-config startup-config
+
+<!--EndFragment-->
+</body>
+</html>
+Standardindstillingen for både duplex og hastighed for switchporte på Cisco Catalyst 2960- og 3560-switche er auto. 10/100/1000-portene fungerer i enten halv- eller fuldduplex-mode, når de er indstillet til 10 eller 100 Mbps, og fungerer kun i fuldduplex-mode, når de er indstillet til 1000 Mbps (1 Gbps). Autonegotiation er nyttig, når hastigheds- og duplexindstillingerne for den enhed, der tilsluttes porten, er ukendte eller kan ændre sig. Når du opretter forbindelse til kendte enheder som servere, dedikerede arbejdsstationer eller netværksenheder, er den bedste fremgangsmåde at indstille hastigheds- og duplexindstillingerne manuelt.
+
+Ved fejlfinding af problemer med switchporte er det vigtigt at kontrollere indstillingerne for duplex og hastighed.
+
+Bemærk: Uoverensstemmende indstillinger for switchportenes duplex mode og hastighed kan forårsage forbindelsesproblemer. Autonegotiation-fejl skaber uoverensstemmende indstillinger.
+
+Alle fiberoptiske porte, såsom 1000BASE-SX-porte, fungerer kun med én forudindstillet hastighed og er altid fuld duplex.
