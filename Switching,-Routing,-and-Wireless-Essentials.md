@@ -144,3 +144,18 @@ Display the MAC address table. | S1# show mac-address-tableORS1# show mac addres
 <!--EndFragment-->
 </body>
 </html>
+
+### Verify Switch Port Configuration
+Show running-config-kommandoen kan bruges til at kontrollere, at switchen er konfigureret korrekt. Fra det forkortede output på S1 er der nogle vigtige oplysninger, som vises i figuren:
+
+Fast Ethernet 0/18 interface er konfigureret med management VLAN 99
+VLAN 99 er konfigureret med en IPv4-adresse på 172.17.99.11 255.255.255.0
+Default gatewayen er indstillet til 172.17.99.1
+
+![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/9bd61531-da11-4563-8dc0-f68e643d5772)
+
+Show interfaces-kommandoen er en anden ofte brugt kommando, som viser status- og statistikinformation på switchens netværksinterfaces. Show interfaces-kommandoen bruges ofte, når man konfigurerer og overvåger netværksenheder.
+
+Den første linje i outputtet for kommandoen show interfaces fastEthernet 0/18 viser, at FastEthernet 0/18-interfacet er up/up, hvilket betyder, at det er i drift. Længere nede viser outputtet, at duplex er fuld, og hastigheden er 100 Mbps.
+
+![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/3bbddc40-950e-4dbb-a8e4-abae6cd42efb)
