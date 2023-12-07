@@ -166,9 +166,31 @@ Den første linje i outputtet for kommandoen show interfaces fastEthernet 0/18 v
 ![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/a4eea8c5-146a-4f5f-8344-63e8f8e13b46)
 
 ### Configure SSH
+Før du konfigurerer SSH, skal switchen være minimalt konfigureret med et unikt hostname og de korrekte indstillinger for netværksforbindelse.
+
 **Trin 1:**
 
 **Bekræft SSH-understøttelse.**
 
 Brug kommandoen show ip ssh til at kontrollere, at switchen understøtter SSH. Hvis switchen ikke kører en IOS, der understøtter kryptografiske funktioner, genkendes denne kommando ikke.
+
+![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/1c393d0a-c8f2-449e-9ebd-3cfcd879d517)
+
+**Trin 2:**
+
+**Konfigurer IP-domænet.**
+
+Konfigurer IP-domænenavnet for netværket ved hjælp af kommandoen **ip domain-name** *domain-name* global configuration mode. I figuren er værdien for *domain-name* **cisco.com.**
+
+![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/7d7913ea-1445-46bf-a466-02cf41246d81)
+
+**Trin 3**
+
+**Generer RSA-nøglepar.**
+
+Ikke alle versioner af IOS er standard til SSH version 2, og SSH version 1 har kendte sikkerhedsbrister. For at konfigurere SSH version 2 skal du bruge kommandoen **ip ssh version 2** global configuration mode. Generering af et RSA-nøglepar aktiverer automatisk SSH. Brug kommandoen **crypto key generate rsa** global configuration mode til at aktivere SSH-serveren på switchen og generere et RSA-nøglepar. Når der genereres RSA-nøgler, bliver administratoren bedt om at indtaste en modullængde. Eksempelkonfigurationen i figuren bruger en modulusstørrelse på 1.024 bits. En længere moduluslængde er mere sikker, men det tager længere tid at generere og bruge den.
+
+**Note:** For at slette RSA-nøgleparret skal du bruge kommandoen **crypto key zeroize rsa** global configuration mode. Når RSA-nøgleparret er slettet, deaktiveres SSH-serveren automatisk.
+
+![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/7525e449-24f3-4c37-8ae1-402a8ad7e243)
 
