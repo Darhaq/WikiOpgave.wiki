@@ -194,3 +194,26 @@ Ikke alle versioner af IOS er standard til SSH version 2, og SSH version 1 har k
 
 ![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/7525e449-24f3-4c37-8ae1-402a8ad7e243)
 
+**Trin 4:**
+
+**Konfigurer user authentication.**
+
+SSH-serveren kan autentificere brugere lokalt eller ved hjælp af en autentificeringsserver. For at bruge den lokale authentication metode skal du oprette et brugernavn og en adgangskode ved hjælp af kommandoen **username** *username* **secret** *password* global configuration mode. I eksemplet er brugeren admin tildelt adgangskoden ccna.
+
+![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/c9809e83-3025-4fc4-a6c8-8fa36cc39405)
+
+**Trin 5**
+
+**Konfigurer vty-linjerne.**
+
+Aktivér SSH-protokollen på vty-linjerne ved at bruge kommandoen **transport input ssh** line configuration mode. Catalyst 2960 har vty-linjer, der spænder fra 0 til 15. Denne konfiguration forhindrer ikke-SSH-forbindelser (f.eks. Telnet) og begrænser switchen til kun at acceptere SSH-forbindelser. Brug kommandoen **line vty** global configuration mode og derefter kommandoen **login local** line configuration mode for at kræve lokal authentication af SSH-forbindelser fra den lokale username database.
+
+![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/f57ee06e-e27f-4b04-8db1-f6e0f39a1e78)
+
+**Trin 6**
+
+**Aktivér SSH version 2.**
+
+Som standard understøtter SSH både version 1 og 2. Når begge versioner understøttes, vises dette i **show ip ssh** -output som understøttelse af version 2. Aktivér SSH-version ved hjælp af kommandoen **ip ssh version 2** global configuration.
+
+![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/441e994d-74fb-46ea-b704-d1640b14ae12)
