@@ -225,3 +225,25 @@ følgende konfigurationer skal altid udføres. Navngiv enheden for at skelne den
 
 Konfigurer et banner til at give juridisk besked om uautoriseret adgang, som vist i eksemplet.
 
+![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/0ab012ad-29b5-4d80-ae88-97fb905378ec)
+
+Gem ændringerne på en router, som vist i eksemplet.
+
+![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/8601ab6a-df57-402d-951f-d6c5c5c27f49)
+
+### Dual Stack Topology
+Et kendetegn ved switche og routere er typen af interfaces, de hver især understøtter. For eksempel understøtter Layer 2-switche LAN'er, og de har derfor flere FastEthernet- eller Gigabit Ethernet-porte. Dual stack-topologien i figuren bruges til at demonstrere konfigurationen af routerens IPv4- og IPv6-grænseflader.
+
+![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/dfde0b46-71cd-4260-a313-0391fc492b54)
+
+### Configure Router Interfaces
+For at være tilgængelig skal et interface være:
+
+* **Konfigureret med mindst én IP-adresse** - Brug grænsefladekonfigurationskommandoerne **ip address** *ip-address subnet-mask* og **ipv6 address** *ipv6-address/prefix*.
+* **Aktiveret** - Som standard er LAN- og WAN-interfaces ikke aktiveret (**shutdown**). For at aktivere et interface skal det aktiveres ved hjælp af kommandoen **no shutdown**. (Det svarer til at tænde for grænsefladen.) Grænsefladen skal også være forbundet til en anden enhed (en hub, en switch eller en anden router), for at det fysiske lag kan være aktivt.
+**Beskrivelse (description)** - Interfacet kan også konfigureres med en kort beskrivelse på op til 240 tegn. Det er god praksis at konfigurere en beskrivelse på hvert interface. På produktionsnetværk indser man hurtigt fordelene ved grænsefladebeskrivelser, da de er nyttige til fejlfinding og til at identificere en tredjepartsforbindelse og kontaktoplysninger.
+
+Følgende eksempel viser konfigurationen for grænsefladerne på R1.
+
+![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/67e042b0-c9da-4d6b-811d-d2e68d6983fe)
+
