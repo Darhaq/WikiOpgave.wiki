@@ -217,3 +217,11 @@ Aktivér SSH-protokollen på vty-linjerne ved at bruge kommandoen **transport in
 Som standard understøtter SSH både version 1 og 2. Når begge versioner understøttes, vises dette i **show ip ssh** -output som understøttelse af version 2. Aktivér SSH-version ved hjælp af kommandoen **ip ssh version 2** global configuration.
 
 ![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/441e994d-74fb-46ea-b704-d1640b14ae12)
+
+### Configure Basic Router Settings
+følgende konfigurationer skal altid udføres. Navngiv enheden for at skelne den fra andre routere, og konfigurer adgangskoder, som vist i eksemplet.
+
+![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/7fe2b0b7-0e35-4211-a045-f92c9ff94b40)
+
+Konfigurer et banner til at give juridisk besked om uautoriseret adgang, som vist i eksemplet.
+
