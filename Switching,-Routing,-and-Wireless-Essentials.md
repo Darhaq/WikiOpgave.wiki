@@ -247,3 +247,20 @@ Følgende eksempel viser konfigurationen for grænsefladerne på R1.
 
 ![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/67e042b0-c9da-4d6b-811d-d2e68d6983fe)
 
+### IPv4 Loopback Interfaces
+En anden almindelig konfiguration af Cisco IOS-routere er aktivering af et loopback-interface.
+
+Loopback-interfacet er et logisk interface, der er internt i routeren. Det er ikke tildelt en fysisk port og kan aldrig forbindes til nogen anden enhed. Det betragtes som et software-interface, der automatisk placeres i en "op"-tilstand, så længe routeren fungerer.
+
+Loopback-interfacet er nyttigt til test og administration af en Cisco IOS-enhed, fordi det sikrer, at mindst ét interface altid vil være tilgængeligt. Det kan f.eks. bruges til testformål, såsom test af interne routingprocesser, ved at emulere netværk bag routeren.
+
+Loopback-interfaces bruges også ofte i lab miljøer til at oprette ekstra interfaces. Du kan f.eks. oprette flere loopback-interfaces på en router for at simulere flere netværk til konfigurationsøvelser og testformål. I dette pensum bruger vi ofte et loopback-interface til at simulere et link til internettet.
+
+Det er nemt at aktivere og tildele en loopback-adresse:
+
+![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/b0e07e43-a09a-482b-a604-09c8c844d95e)
+
+Flere loopback-interfaces kan aktiveres på en router. IPv4-adressen for hvert loopback-interface skal være unik og ikke bruges af noget andet interface, som vist i eksemplet på konfiguration af loopback-interface 0 på R1.
+
+![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/3a1eced3-d828-46cd-954c-d4b8bd086f7d)
+
