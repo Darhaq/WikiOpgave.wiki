@@ -264,3 +264,21 @@ Flere loopback-interfaces kan aktiveres på en router. IPv4-adressen for hvert l
 
 ![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/3a1eced3-d828-46cd-954c-d4b8bd086f7d)
 
+### Types of VLANs
+VLANs bruges af forskellige årsager i moderne netværk. Nogle VLAN-typer er defineret af trafikklasser. Andre typer VLAN er defineret af den specifikke funktion, de tjener.
+
+**Default VLAN**
+
+default-VLAN på en Cisco-switch er VLAN 1. Derfor er alle switchporte på VLAN 1, medmindre de udtrykkeligt er konfigureret til at være på et andet VLAN. Som standard er al Layer 2-kontroltrafik forbundet med VLAN 1.
+
+Vigtige fakta at huske om VLAN 1 inkluderer følgende:
+
+* Alle porte er som standard tildelt VLAN 1.
+* Det oprindelige VLAN er som standard VLAN 1.
+* Management VLAN er som standard VLAN 1.
+* VLAN 1 kan ikke omdøbes eller slettes.
+
+I show **vlan brief**-outputtet er alle porte f.eks. i øjeblikket tildelt standard-VLAN 1. Intet oprindeligt VLAN er eksplicit tildelt, og ingen andre VLAN'er er aktive; derfor er netværket designet med det oprindelige VLAN det samme som administrations-VLAN'et. Dette betragtes som en sikkerhedsrisiko.
+
+![image](https://github.com/Darhaq/WikiOpgave/assets/116630093/3bdd638f-e0f1-4ee1-8709-c810dde9c218)
+
